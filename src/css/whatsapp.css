@@ -1,0 +1,183 @@
+/* =============================================
+   OptiAssist AI — WhatsApp Growth Engine
+============================================= */
+
+.whatsapp-hero {
+    text-align: center;
+    padding: var(--space-xl) var(--space-md);
+    background: linear-gradient(135deg, var(--accent-secondary-light), transparent);
+    border: 1px solid var(--accent-secondary);
+    border-radius: var(--border-radius-lg);
+    margin-bottom: var(--space-lg);
+}
+
+.whatsapp-hero h2 {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--space-sm);
+}
+
+.whatsapp-hero p {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-lg);
+}
+
+.reach-btn {
+    background: #25D366;
+    color: #FFF;
+    padding: 14px 28px;
+    border-radius: var(--border-radius-md);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-bold);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    transition: all var(--transition-fast);
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+}
+
+.reach-btn:hover {
+    background: #20BD5A;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+}
+
+.reach-btn svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* Message Builder Wizard */
+.wa-wizard {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.wa-wizard.active {
+    display: block;
+}
+
+.wa-step-header {
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--space-md);
+}
+
+/* Segment Selection Cards */
+.segment-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+}
+
+@media (min-width: 480px) {
+    .segment-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.segment-card {
+    padding: var(--space-md);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.segment-card:hover {
+    border-color: #25D366;
+    background: rgba(37, 211, 102, 0.05);
+}
+
+.segment-card.selected {
+    border-color: #25D366;
+    background: rgba(37, 211, 102, 0.08);
+}
+
+.segment-card h4 {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: 4px;
+}
+
+.segment-card p {
+    font-size: var(--font-size-xs);
+    color: var(--text-tertiary);
+}
+
+.segment-card .count {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    color: #25D366;
+}
+
+/* Tone Selector */
+.tone-selector {
+    display: flex;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+}
+
+.tone-btn {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    text-align: center;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.tone-btn:hover {
+    border-color: #25D366;
+}
+
+.tone-btn.selected {
+    border-color: #25D366;
+    background: rgba(37, 211, 102, 0.08);
+    color: #25D366;
+}
+
+/* Message Preview */
+.message-preview {
+    background: #DCF8C6;
+    border-radius: var(--border-radius-md);
+    padding: var(--space-md);
+    font-size: var(--font-size-sm);
+    color: #111;
+    line-height: var(--line-height-relaxed);
+    position: relative;
+    margin-bottom: var(--space-lg);
+    max-width: 340px;
+}
+
+[data-theme="dark"] .message-preview {
+    background: #0d5e2e;
+    color: #E8E8E8;
+}
+
+.message-preview::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    right: 16px;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 8px solid #DCF8C6;
+}
+
+[data-theme="dark"] .message-preview::after {
+    border-top-color: #0d5e2e;
+}
+
+/* Send Actions */
+.wa-send-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}

@@ -1,0 +1,207 @@
+/* =============================================
+   OptiAssist AI — Smart Onboarding
+============================================= */
+
+.onboarding-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--bg-primary);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-slow);
+}
+
+.onboarding-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.onboarding-container {
+    width: 100%;
+    max-width: 440px;
+    padding: var(--space-xl) var(--space-lg);
+    text-align: center;
+}
+
+.onboarding-logo {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto var(--space-lg);
+    border-radius: var(--border-radius-md);
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFF;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+}
+
+/* Progress Steps */
+.onboarding-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-xl);
+}
+
+.step-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--border-color);
+    transition: all var(--transition-base);
+}
+
+.step-dot.active {
+    background: var(--accent-primary);
+    transform: scale(1.2);
+}
+
+.step-dot.done {
+    background: var(--color-success);
+}
+
+.step-line {
+    width: 32px;
+    height: 2px;
+    background: var(--border-color);
+    transition: background var(--transition-base);
+}
+
+.step-line.done {
+    background: var(--color-success);
+}
+
+/* Step Content */
+.onboarding-step {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.onboarding-step.active {
+    display: block;
+}
+
+.onboarding-step h2 {
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--space-sm);
+}
+
+.onboarding-step p {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-xl);
+}
+
+/* Option Cards (for selections) */
+.option-cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    text-align: left;
+}
+
+.option-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.option-card:hover {
+    border-color: var(--accent-primary);
+    background: var(--accent-primary-light);
+}
+
+.option-card.selected {
+    border-color: var(--accent-primary);
+    background: var(--accent-primary-light);
+}
+
+.option-card__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--border-radius-sm);
+    background: var(--bg-tertiary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-lg);
+    flex-shrink: 0;
+}
+
+.option-card__text {
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-sm);
+}
+
+/* Toggle Switch */
+.toggle-group {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+}
+
+.toggle-option {
+    padding: var(--space-md) var(--space-xl);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    min-width: 100px;
+}
+
+.toggle-option:hover {
+    border-color: var(--accent-primary);
+}
+
+.toggle-option.selected {
+    border-color: var(--accent-primary);
+    background: var(--accent-primary-light);
+    color: var(--accent-primary);
+}
+
+/* Navigation Buttons */
+.onboarding-nav {
+    display: flex;
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+    justify-content: center;
+}
+
+/* Skip Link */
+.onboarding-skip {
+    margin-top: var(--space-lg);
+    font-size: var(--font-size-xs);
+    color: var(--text-tertiary);
+    cursor: pointer;
+    transition: color var(--transition-fast);
+}
+
+.onboarding-skip:hover {
+    color: var(--text-secondary);
+}
+
+/* AI Insight Card (after onboarding complete) */
+.ai-insight-intro {
+    margin-top: var(--space-xl);
+    padding: var(--space-md);
+    background: var(--accent-primary-light);
+    border: 1px solid var(--accent-primary);
+    border-radius: var(--border-radius-md);
+    font-size: var(--font-size-sm);
+    color: var(--text-primary);
+    text-align: left;
+}

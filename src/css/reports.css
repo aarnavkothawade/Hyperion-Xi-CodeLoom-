@@ -1,0 +1,105 @@
+/* =============================================
+   OptiAssist AI — Reports
+============================================= */
+
+.reports-header {
+    margin-bottom: var(--space-lg);
+}
+
+.period-tabs {
+    display: flex;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+    flex-wrap: wrap;
+}
+
+.period-tab {
+    padding: 8px 16px;
+    border-radius: var(--border-radius-full);
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.period-tab:hover {
+    border-color: var(--btn-hover-border);
+    color: var(--text-primary);
+}
+
+.period-tab.active {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: #FFF;
+}
+
+/* Report Cards */
+.report-card {
+    margin-bottom: var(--space-md);
+}
+
+.report-card h3 {
+    font-size: var(--font-size-md);
+    margin-bottom: var(--space-md);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.report-chart {
+    height: 160px;
+    margin-bottom: var(--space-md);
+}
+
+.report-summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-sm);
+}
+
+.report-summary-item {
+    padding: var(--space-sm);
+    background: var(--bg-tertiary);
+    border-radius: var(--border-radius-sm);
+}
+
+.report-summary-item .label {
+    font-size: var(--font-size-xs);
+    color: var(--text-tertiary);
+    margin-bottom: 2px;
+}
+
+.report-summary-item .value {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-bold);
+}
+
+/* Download Section */
+.download-section {
+    margin-top: var(--space-xl);
+    padding: var(--space-lg);
+    background: var(--accent-primary-light);
+    border-radius: var(--border-radius-md);
+    text-align: center;
+}
+
+.download-section h3 {
+    font-size: var(--font-size-md);
+    margin-bottom: var(--space-sm);
+}
+
+.download-section p {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-lg);
+}
+
+.download-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    justify-content: center;
+}

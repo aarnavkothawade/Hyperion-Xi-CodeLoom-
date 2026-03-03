@@ -1,0 +1,16 @@
+{
+    "name": "OptiAssist AI",
+    "short_name": "OptiAssist",
+    "description": "Your smart digital growth assistant. Increase sales, track inventory, and engage customers in 60 seconds.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#FAFBFC",
+    "theme_color": "#6C47FF",
+    "icons": [
+        {
+            "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>",
+            "sizes": "any",
+            "type": "image/svg+xml"
+        }
+    ]
+}

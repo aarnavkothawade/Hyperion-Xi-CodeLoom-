@@ -1,0 +1,196 @@
+/* =============================================
+   OptiAssist AI — Hero Section
+============================================= */
+
+.hero {
+    text-align: center;
+    padding: var(--space-xl) 0 var(--space-lg);
+}
+
+.hero__headline {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    margin-bottom: var(--space-md);
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero__subtext {
+    font-size: var(--font-size-base);
+    color: var(--text-secondary);
+    max-width: 380px;
+    margin: 0 auto var(--space-xl);
+    line-height: var(--line-height-relaxed);
+}
+
+/* AI Command Center */
+.command-center {
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.command-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: 6px 6px 6px var(--space-md);
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-fast);
+}
+
+.command-input-wrap:focus-within {
+    border-color: var(--accent-primary);
+    box-shadow: var(--shadow-glow);
+}
+
+.command-input-wrap svg.command-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--text-tertiary);
+    flex-shrink: 0;
+    margin-right: var(--space-sm);
+}
+
+.command-input {
+    flex: 1;
+    padding: 10px 0;
+    font-size: var(--font-size-base);
+    color: var(--text-primary);
+    background: transparent;
+    min-width: 0;
+}
+
+.command-input::placeholder {
+    color: var(--text-tertiary);
+    transition: opacity 0.2s ease;
+}
+
+.command-voice-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--border-radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-tertiary);
+    transition: all var(--transition-fast);
+    flex-shrink: 0;
+}
+
+.command-voice-btn:hover,
+.command-voice-btn.listening {
+    background: var(--accent-primary-light);
+    color: var(--accent-primary);
+}
+
+.command-voice-btn.listening {
+    animation: pulseVoice 1.2s ease-in-out infinite;
+}
+
+@keyframes pulseVoice {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.command-send-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--border-radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent-primary);
+    color: #FFF;
+    flex-shrink: 0;
+    transition: all var(--transition-fast);
+}
+
+.command-send-btn:hover {
+    background: var(--accent-primary-hover);
+    transform: translateY(-1px);
+}
+
+/* Quick Action Chips */
+.quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    justify-content: center;
+    margin-top: var(--space-md);
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 14px;
+    border-radius: var(--border-radius-full);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.chip:hover {
+    border-color: var(--btn-hover-border);
+    color: var(--text-primary);
+    box-shadow: 0 0 8px var(--btn-hover-glow);
+}
+
+.chip svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* Command Response */
+.command-response {
+    margin-top: var(--space-md);
+    padding: var(--space-md);
+    background: var(--accent-primary-light);
+    border: 1px solid var(--accent-primary);
+    border-radius: var(--border-radius-md);
+    color: var(--text-primary);
+    font-size: var(--font-size-sm);
+    text-align: left;
+    display: none;
+    animation: slideUp 0.3s ease;
+}
+
+.command-response.show {
+    display: block;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (min-width: 640px) {
+    .hero__headline {
+        font-size: var(--font-size-3xl);
+    }
+}

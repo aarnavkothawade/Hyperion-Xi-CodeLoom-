@@ -1,0 +1,120 @@
+/* =============================================
+   OptiAssist AI — Inventory
+============================================= */
+
+.inventory-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+    align-items: center;
+}
+
+.inventory-search {
+    flex: 1;
+    min-width: 200px;
+}
+
+.inventory-actions {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+/* Margin column highlight */
+.margin-cell {
+    font-weight: var(--font-weight-semibold);
+}
+
+.margin-cell.high {
+    color: var(--color-success);
+}
+
+.margin-cell.medium {
+    color: var(--color-warning);
+}
+
+.margin-cell.low {
+    color: var(--color-danger);
+}
+
+/* Stock level */
+.stock-cell {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.stock-bar {
+    width: 40px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--border-color);
+    overflow: hidden;
+}
+
+.stock-bar__fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width var(--transition-base);
+}
+
+.stock-bar__fill.high {
+    background: var(--color-success);
+}
+
+.stock-bar__fill.medium {
+    background: var(--color-warning);
+}
+
+.stock-bar__fill.low {
+    background: var(--color-danger);
+}
+
+/* Low stock row glow */
+.data-table tbody tr.low-stock td:first-child {
+    position: relative;
+}
+
+.data-table tbody tr.low-stock td:first-child::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--color-warning);
+    border-radius: 0 2px 2px 0;
+}
+
+/* Quick add input row */
+.quick-add-row {
+    background: var(--accent-primary-light);
+}
+
+.quick-add-row input {
+    width: 100%;
+    padding: 6px 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    font-size: var(--font-size-xs);
+    color: var(--text-primary);
+}
+
+/* Bulk edit checkbox */
+.bulk-check {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent-primary);
+    cursor: pointer;
+}
+
+/* Export button */
+.export-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: var(--space-lg);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--border-color);
+}
