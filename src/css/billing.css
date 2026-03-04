@@ -1,0 +1,297 @@
+/* =============================================
+   OptiAssist AI — Billing Styles
+============================================= */
+
+/* Billing Stats */
+.billing-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+}
+
+.billing-stat-card {
+    text-align: center;
+    padding: var(--space-md);
+}
+
+.billing-stat-card .card-title {
+    font-size: var(--font-size-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.billing-stat-card .card-value {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    margin-top: var(--space-xs);
+}
+
+/* Bills List */
+.bills-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.bill-card {
+    padding: var(--space-md);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.bill-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.bill-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-sm);
+}
+
+.bill-card__customer {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.bill-card__avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--border-radius-full);
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-sm);
+    flex-shrink: 0;
+}
+
+.bill-card__name {
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-sm);
+    color: var(--text-primary);
+}
+
+.bill-card__date {
+    font-size: var(--font-size-xs);
+    color: var(--text-tertiary);
+}
+
+.bill-card__amount {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-success);
+}
+
+.bill-card__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: var(--space-sm);
+}
+
+.bill-item-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: var(--border-radius-full);
+    background: var(--bg-tertiary);
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+    font-weight: var(--font-weight-semibold);
+}
+
+.bill-card__actions {
+    display: flex;
+    gap: var(--space-xs);
+    flex-wrap: wrap;
+}
+
+.bill-card__actions .btn {
+    font-size: var(--font-size-xs);
+    padding: 4px 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Bill Create Modal */
+.bill-create-modal {
+    max-width: 600px;
+}
+
+.bill-products-table-wrap {
+    max-height: 280px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+}
+
+.bill-products-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--font-size-sm);
+}
+
+.bill-products-table thead th {
+    position: sticky;
+    top: 0;
+    background: var(--bg-secondary);
+    padding: 8px 6px;
+    text-align: left;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: var(--text-secondary);
+    border-bottom: 2px solid var(--border-color);
+    z-index: 1;
+}
+
+.bill-products-table tbody tr {
+    border-bottom: 1px solid var(--border-color);
+    transition: background var(--transition-fast);
+}
+
+.bill-products-table tbody tr:hover {
+    background: var(--bg-tertiary);
+}
+
+.bill-products-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.bill-products-table td {
+    padding: 8px 6px;
+    vertical-align: middle;
+}
+
+.bill-products-table input[type="checkbox"] {
+    accent-color: var(--accent-primary);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.bill-product-name {
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+}
+
+.bill-stock-cell {
+    color: var(--text-tertiary);
+    font-size: var(--font-size-xs);
+    text-align: center;
+}
+
+.bill-subtotal-cell {
+    font-weight: var(--font-weight-bold);
+    color: var(--color-success);
+    text-align: right;
+}
+
+.bill-qty-input {
+    text-align: center;
+    padding: 4px !important;
+    font-size: var(--font-size-sm) !important;
+    border-radius: var(--border-radius-sm);
+}
+
+/* Delete / Danger button */
+.btn-danger {
+    background: var(--color-danger, #dc2626);
+    color: #fff;
+    border: none;
+}
+
+.btn-danger:hover {
+    background: #b91c1c;
+    transform: translateY(-1px);
+}
+
+.input-hint {
+    font-size: var(--font-size-xs);
+    color: var(--text-tertiary);
+    margin-top: 2px;
+}
+
+/* Bill Summary */
+.bill-summary-section {
+    background: var(--bg-tertiary);
+    border-radius: var(--border-radius-sm);
+    padding: var(--space-md);
+    margin-top: var(--space-sm);
+}
+
+.bill-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-bold);
+}
+
+.bill-total-amount {
+    font-size: var(--font-size-xl);
+    color: var(--accent-primary);
+}
+
+/* Bill Detail Modal */
+.bill-detail-info {
+    margin-bottom: var(--space-md);
+}
+
+.bill-detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border-color);
+    font-size: var(--font-size-sm);
+}
+
+.bill-detail-row:last-child {
+    border-bottom: none;
+}
+
+.bill-detail-label {
+    color: var(--text-secondary);
+    font-weight: var(--font-weight-semibold);
+}
+
+.bill-detail-value {
+    color: var(--text-primary);
+    font-weight: var(--font-weight-bold);
+}
+
+.bill-detail-table {
+    margin-top: var(--space-sm);
+}
+
+/* Empty state */
+.empty-state {
+    text-align: center;
+    padding: var(--space-xl);
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .billing-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .bill-card__actions {
+        justify-content: stretch;
+    }
+
+    .bill-card__actions .btn {
+        flex: 1;
+        justify-content: center;
+    }
+}

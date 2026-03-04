@@ -14,6 +14,7 @@ import './css/crm.css';
 import './css/whatsapp.css';
 import './css/reports.css';
 import './css/auth.css';
+import './css/billing.css';
 
 import { $, $$ } from './js/utils.js';
 import { initTheme, toggleTheme } from './js/theme.js';
@@ -26,6 +27,7 @@ import { renderInventory } from './js/inventory.js';
 import { renderCRM } from './js/crm.js';
 import { renderWhatsApp } from './js/whatsapp.js';
 import { renderReports } from './js/reports.js';
+import { renderBilling } from './js/billing.js';
 import { loadData } from './js/data.js';
 import { initAuth, signOut as doSignOut } from './js/auth.js';
 
@@ -117,6 +119,9 @@ function renderPage(page) {
       break;
     case 'customers':
       renderCRM();
+      break;
+    case 'billing':
+      renderBilling();
       break;
     case 'whatsapp':
       renderWhatsApp();

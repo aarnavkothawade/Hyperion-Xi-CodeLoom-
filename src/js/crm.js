@@ -101,6 +101,9 @@ function renderCustomerList(customers) {
           <div class="return-indicator ${returnLevel}">
             ${returnLevel === 'high' ? '🟢' : returnLevel === 'medium' ? '🟡' : '🔴'} ${returnLabel}
           </div>
+          <button class="btn btn-sm btn-danger delete-customer-btn" data-id="${c.id}" style="margin-top:6px;padding:4px 8px;font-size:11px">
+            🗑️ Delete
+          </button>
         </div>
       </div>
     `;
@@ -121,8 +124,24 @@ function setupCRMEvents() {
   // Add customer
   $('#add-customer-btn')?.addEventListener('click', () => showCustomerModal());
 
-  // Click to edit
+  // Click to edit (but not on delete button)
   document.addEventListener('click', (e) => {
+    // Delete customer
+    const deleteBtn = e.target.closest('.delete-customer-btn');
+    if (deleteBtn) {
+      e.stopPropagation();
+      const custId = deleteBtn.dataset.id;
+      const data = loadData();
+      const customer = data.customers.find(c => c.id === custId);
+      if (customer && confirm(`Delete customer "${customer.name}"? Sales & bill records will be preserved for reports.`)) {
+        data.customers = data.customers.filter(c => c.id !== custId);
+        saveData(data);
+        showToast(`Customer "${customer.name}" deleted`, 'success');
+        renderCRM();
+      }
+      return;
+    }
+    // Edit customer
     const card = e.target.closest('.customer-card');
     if (card && card.dataset.id) {
       const data = loadData();
@@ -159,15 +178,9 @@ function showCustomerModal(existing = null) {
           <label class="input-label">Last Purchase Date</label>
           <input class="input-field" type="date" id="cust-last" value="${c.lastPurchase}">
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-sm)">
-          <div class="input-group">
-            <label class="input-label">Purchase Count</label>
-            <input class="input-field" type="number" id="cust-freq" value="${c.frequency}" min="0">
-          </div>
-          <div class="input-group">
-            <label class="input-label">Total Spent (₹)</label>
-            <input class="input-field" type="number" id="cust-spent" value="${c.totalSpent}" min="0">
-          </div>
+        <div class="input-group">
+          <label class="input-label">Total Spent (₹)</label>
+          <input class="input-field" type="number" id="cust-spent" value="${c.totalSpent}" min="0">
         </div>
         <div class="input-group">
           <label class="input-label">Tag</label>
@@ -200,7 +213,7 @@ function showCustomerModal(existing = null) {
       name,
       phone,
       lastPurchase: overlay.querySelector('#cust-last').value,
-      frequency: Number(overlay.querySelector('#cust-freq').value),
+      frequency: 0,
       totalSpent: Number(overlay.querySelector('#cust-spent').value),
       tag: overlay.querySelector('#cust-tag').value
     };

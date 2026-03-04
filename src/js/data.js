@@ -30,6 +30,7 @@ function getDefaultData() {
         products: [],
         customers: [],
         sales: [],
+        bills: [],
         settings: {
             theme: 'light',
             businessName: 'My Business'
@@ -148,4 +149,18 @@ export function getLowStockProducts(data) {
 export function getInactiveCustomers(data) {
     const thirtyDaysAgo = getDaysAgo(30);
     return data.customers.filter(c => c.lastPurchase < thirtyDaysAgo);
+}
+
+/** Add a bill */
+export function addBill(data, bill) {
+    if (!data.bills) data.bills = [];
+    data.bills.push(bill);
+    saveData(data);
+    return data;
+}
+
+/** Get bills for a specific date */
+export function getBillsForDate(data, dateStr) {
+    if (!data.bills) return [];
+    return data.bills.filter(b => b.date === dateStr);
 }

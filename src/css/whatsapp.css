@@ -220,3 +220,97 @@
     color: var(--text-secondary);
     font-size: var(--font-size-xs);
 }
+
+/* =============================================
+   Instagram Integration Section
+============================================= */
+.ig-integration-section {
+    margin-top: var(--space-xl);
+}
+
+.ig-integration-header {
+    margin-bottom: var(--space-md);
+}
+
+.ig-integration-header h3 {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--space-xs);
+}
+
+.ig-integration-header p {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+.ig-integration-card {
+    margin-bottom: var(--space-md);
+    padding: var(--space-lg);
+}
+
+.ig-integration-card__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--border-radius-sm);
+    background: linear-gradient(135deg, #833AB4, #E1306C, #F77737);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    margin-bottom: var(--space-sm);
+}
+
+.ig-integration-card h4 {
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--space-xs);
+}
+
+.ig-integration-card p {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    line-height: var(--line-height-relaxed);
+}
+
+.ig-tips-card {
+    padding: var(--space-lg);
+}
+
+.ig-tips-card h4 {
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--space-md);
+}
+
+.ig-tips-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.ig-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+}
+
+.ig-tip-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.ig-tip strong {
+    display: block;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: 2px;
+    color: var(--text-primary);
+}
+
+.ig-tip p {
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+    line-height: var(--line-height-relaxed);
+    margin: 0;
+}

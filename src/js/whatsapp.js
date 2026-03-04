@@ -3,7 +3,7 @@
 ============================================= */
 
 import { $, $$, formatCurrency, getDayName, showToast } from './utils.js';
-import { loadData, getDaysAgo } from './data.js';
+import { loadData, saveData, getDaysAgo } from './data.js';
 
 let selectedSegment = '';
 let selectedTone = 'friendly';
@@ -81,6 +81,79 @@ export function renderWhatsApp() {
         </div>
       </div>
     </div>
+
+    <!-- Instagram Integration Section -->
+    <div class="ig-integration-section">
+      <div class="ig-integration-header">
+        <h3>📸 Instagram & Social Media</h3>
+        <p>Grow your business with organic marketing</p>
+      </div>
+
+      <div class="ig-integration-card card">
+        <div class="ig-integration-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </div>
+        <h4>Connect Your Instagram</h4>
+        <p>Start your Instagram page and integrate it here to track your social growth.</p>
+        <div class="input-group" style="margin-top:var(--space-sm)">
+          <label class="input-label">Instagram Handle</label>
+          <div style="display:flex;gap:var(--space-xs);align-items:center">
+            <span style="color:var(--text-tertiary);font-weight:bold">@</span>
+            <input class="input-field" type="text" id="ig-handle-input" placeholder="your_business_name" value="${data.settings?.instagramHandle || ''}">
+            <button class="btn btn-primary btn-sm" id="save-ig-handle">Save</button>
+          </div>
+        </div>
+        ${data.settings?.instagramHandle ? `
+          <div class="ig-profile-link" style="margin-top:var(--space-sm)">
+            <a href="https://instagram.com/${data.settings.instagramHandle}" target="_blank" class="btn btn-secondary btn-sm" style="display:inline-flex;align-items:center;gap:var(--space-xs)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Open @${data.settings.instagramHandle}
+            </a>
+          </div>
+        ` : ''}
+      </div>
+
+      <div class="ig-tips-card card">
+        <h4>🚀 Organic Marketing Tips</h4>
+        <div class="ig-tips-list">
+          <div class="ig-tip">
+            <span class="ig-tip-icon">📱</span>
+            <div>
+              <strong>Create an Instagram Business Page</strong>
+              <p>A business account gives you insights, contact buttons, and ad tools. It's free!</p>
+            </div>
+          </div>
+          <div class="ig-tip">
+            <span class="ig-tip-icon">📸</span>
+            <div>
+              <strong>Post 3-5 Times Per Week</strong>
+              <p>Share product photos, behind-the-scenes content, and customer testimonials.</p>
+            </div>
+          </div>
+          <div class="ig-tip">
+            <span class="ig-tip-icon">🎯</span>
+            <div>
+              <strong>Run Local Facebook/Instagram Ads</strong>
+              <p>Start with just ₹200-500/day. Target your local area (5-10km). Even small budgets bring results!</p>
+            </div>
+          </div>
+          <div class="ig-tip">
+            <span class="ig-tip-icon">📊</span>
+            <div>
+              <strong>Use Stories & Reels</strong>
+              <p>Short video content gets 2-3x more engagement. Show your products in action!</p>
+            </div>
+          </div>
+          <div class="ig-tip">
+            <span class="ig-tip-icon">🏷️</span>
+            <div>
+              <strong>Use Trending Hashtags</strong>
+              <p>Mix popular hashtags with local ones like #YourCityBusiness for maximum reach.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   `;
 
   setupWhatsAppEvents(data);
@@ -151,6 +224,21 @@ function setupWhatsAppEvents(data) {
     window.open(waUrl, '_blank');
 
     showToast(`Opening WhatsApp for ${first.name}. ${validCustomers.length - 1} more to send.`, 'success');
+  });
+
+  // Instagram handle save
+  $('#save-ig-handle')?.addEventListener('click', () => {
+    const handle = $('#ig-handle-input')?.value.trim().replace(/^@/, '');
+    if (!handle) {
+      showToast('Enter your Instagram handle', 'warning');
+      return;
+    }
+    const freshData = loadData();
+    if (!freshData.settings) freshData.settings = {};
+    freshData.settings.instagramHandle = handle;
+    saveData(freshData);
+    showToast(`Instagram @${handle} saved! 📸`, 'success');
+    renderWhatsApp();
   });
 }
 

@@ -137,13 +137,13 @@
     flex-direction: column;
     align-items: center;
     gap: 2px;
-    padding: var(--space-xs) var(--space-sm);
+    padding: var(--space-xs) var(--space-xs);
     border-radius: var(--border-radius-sm);
     color: var(--nav-inactive);
-    font-size: var(--font-size-xs);
+    font-size: 10px;
     font-weight: var(--font-weight-semibold);
     transition: all var(--transition-fast);
-    min-width: 56px;
+    min-width: 48px;
     -webkit-tap-highlight-color: transparent;
 }
 

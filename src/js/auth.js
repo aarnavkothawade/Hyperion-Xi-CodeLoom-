@@ -59,7 +59,7 @@ export function signUp(loginId, password) {
     saveUsers(users);
 
     // Set session
-    sessionStorage.setItem(SESSION_KEY, userId);
+    localStorage.setItem(SESSION_KEY, userId);
     setCurrentUser(userId);
 
     return { ok: true, userId };
@@ -82,7 +82,7 @@ export function signIn(loginId, password) {
     }
 
     // Set session
-    sessionStorage.setItem(SESSION_KEY, userId);
+    localStorage.setItem(SESSION_KEY, userId);
     setCurrentUser(userId);
 
     return { ok: true, userId };
@@ -90,13 +90,13 @@ export function signIn(loginId, password) {
 
 /** Sign out */
 export function signOut() {
-    sessionStorage.removeItem(SESSION_KEY);
+    localStorage.removeItem(SESSION_KEY);
     setCurrentUser(null);
 }
 
 /** Check if user is already logged in (session exists) */
 export function restoreSession() {
-    const userId = sessionStorage.getItem(SESSION_KEY);
+    const userId = localStorage.getItem(SESSION_KEY);
     if (userId) {
         const users = getUsers();
         if (users[userId]) {
@@ -104,14 +104,14 @@ export function restoreSession() {
             return userId;
         }
         // Invalid session — clear it
-        sessionStorage.removeItem(SESSION_KEY);
+        localStorage.removeItem(SESSION_KEY);
     }
     return null;
 }
 
 /** Get the display name (login ID) for the current session */
 export function getSessionDisplayName() {
-    const userId = sessionStorage.getItem(SESSION_KEY);
+    const userId = localStorage.getItem(SESSION_KEY);
     if (!userId) return '';
     const users = getUsers();
     return users[userId]?.loginId || userId;
@@ -151,7 +151,13 @@ export function initAuth(onAuthenticated) {
                 </div>
                 <div class="input-group">
                     <label class="input-label">Password</label>
-                    <input class="input-field" type="password" id="auth-password" placeholder="Enter your password" autocomplete="${isSignUp ? 'new-password' : 'current-password'}">
+                    <div class="password-input-wrap">
+                        <input class="input-field" type="password" id="auth-password" placeholder="Enter your password" autocomplete="${isSignUp ? 'new-password' : 'current-password'}">
+                        <button type="button" class="password-toggle-btn" id="password-toggle" title="Show password" aria-label="Toggle password visibility">
+                            <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                        </button>
+                    </div>
                 </div>
                 <div class="auth-error" id="auth-error"></div>
                 <button class="btn btn-primary auth-submit" id="auth-submit">${isSignUp ? 'Create Account' : 'Sign In'}</button>
@@ -169,6 +175,27 @@ export function initAuth(onAuthenticated) {
             isSignUp = !isSignUp;
             render();
         });
+
+        // Password visibility toggle
+        const pwToggle = container.querySelector('#password-toggle');
+        if (pwToggle) {
+            pwToggle.addEventListener('click', () => {
+                const passField = container.querySelector('#auth-password');
+                const eyeOpen = pwToggle.querySelector('.eye-open');
+                const eyeClosed = pwToggle.querySelector('.eye-closed');
+                if (passField.type === 'password') {
+                    passField.type = 'text';
+                    eyeOpen.style.display = 'none';
+                    eyeClosed.style.display = 'block';
+                    pwToggle.title = 'Hide password';
+                } else {
+                    passField.type = 'password';
+                    eyeOpen.style.display = 'block';
+                    eyeClosed.style.display = 'none';
+                    pwToggle.title = 'Show password';
+                }
+            });
+        }
 
         // Submit handler
         const submitBtn = container.querySelector('#auth-submit');
