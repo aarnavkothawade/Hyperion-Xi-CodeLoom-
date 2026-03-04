@@ -123,6 +123,10 @@
     transform: translateY(-1px);
 }
 
+[data-theme="dark"] .command-send-btn {
+    color: #1A1D23;
+}
+
 /* Quick Action Chips */
 .quick-chips {
     display: flex;

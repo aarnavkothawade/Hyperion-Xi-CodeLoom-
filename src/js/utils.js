@@ -14,7 +14,7 @@ export function formatCurrency(amount) {
 export function formatDate(dateStr) {
   if (!dateStr) return '—';
   const d = new Date(dateStr);
-  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
 }
 
@@ -110,9 +110,9 @@ export function showToast(message, type = 'info', duration = 3000) {
     maxWidth: '90%',
     textAlign: 'center',
     background: type === 'success' ? 'var(--color-success)' :
-                type === 'danger' ? 'var(--color-danger)' :
-                type === 'warning' ? 'var(--color-warning)' :
-                'var(--accent-primary)',
+      type === 'danger' ? 'var(--color-danger)' :
+        type === 'warning' ? 'var(--color-warning)' :
+          'var(--accent-primary)',
     color: '#FFF',
     boxShadow: '0 4px 16px rgba(0,0,0,0.2)'
   });
@@ -138,12 +138,14 @@ export function calcMargin(cost, selling) {
 
 /** Get day of week name */
 export function getDayName() {
-  return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()];
+  return ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][new Date().getDay()];
 }
 
-/** Download content as file */
-export function downloadFile(content, filename, mimeType = 'text/csv') {
-  const blob = new Blob([content], { type: mimeType });
+/** Download content as file — with BOM for proper Excel UTF-8 support */
+export function downloadFile(content, filename, mimeType = 'text/csv;charset=utf-8') {
+  // Add BOM (Byte Order Mark) so Excel recognizes UTF-8 encoding
+  const bom = '\uFEFF';
+  const blob = new Blob([bom + content], { type: mimeType });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

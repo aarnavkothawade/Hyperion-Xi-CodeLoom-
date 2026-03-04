@@ -9,11 +9,11 @@ let bulkMode = false;
 let selectedIds = new Set();
 
 export function renderInventory() {
-    const data = loadData();
-    const container = $('#inventory-section');
-    if (!container) return;
+  const data = loadData();
+  const container = $('#inventory-section');
+  if (!container) return;
 
-    container.innerHTML = `
+  container.innerHTML = `
     <div class="section-header">
       <div>
         <h2 class="section-title">📦 Inventory</h2>
@@ -64,27 +64,27 @@ export function renderInventory() {
     </div>
   `;
 
-    renderTableRows(data.products);
-    setupInventoryEvents();
+  renderTableRows(data.products);
+  setupInventoryEvents();
 }
 
 function renderTableRows(products) {
-    const tbody = $('#inventory-tbody');
-    if (!tbody) return;
+  const tbody = $('#inventory-tbody');
+  if (!tbody) return;
 
-    if (products.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="text-center text-muted" style="padding:var(--space-xl)">No products yet. Click "Add Product" to get started!</td></tr>`;
-        return;
-    }
+  if (products.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="8" class="text-center text-muted" style="padding:var(--space-xl)">No products yet. Click "Add Product" to get started!</td></tr>`;
+    return;
+  }
 
-    tbody.innerHTML = products.map(p => {
-        const margin = calcMargin(p.cost, p.selling);
-        const isLow = p.stock <= 5;
-        const marginClass = margin >= 30 ? 'high' : margin >= 15 ? 'medium' : 'low';
-        const stockClass = p.stock > 20 ? 'high' : p.stock > 5 ? 'medium' : 'low';
-        const stockPct = Math.min(100, (p.stock / 50) * 100);
+  tbody.innerHTML = products.map(p => {
+    const margin = calcMargin(p.cost, p.selling);
+    const isLow = p.stock <= 5;
+    const marginClass = margin >= 30 ? 'high' : margin >= 15 ? 'medium' : 'low';
+    const stockClass = p.stock > 20 ? 'high' : p.stock > 5 ? 'medium' : 'low';
+    const stockPct = Math.min(100, (p.stock / 50) * 100);
 
-        return `
+    return `
       <tr class="${isLow ? 'low-stock' : ''}" data-id="${p.id}">
         <td class="bulk-col hidden"><input type="checkbox" class="bulk-check row-check" data-id="${p.id}"></td>
         <td><strong>${p.name}</strong></td>
@@ -105,85 +105,85 @@ function renderTableRows(products) {
         </td>
       </tr>
     `;
-    }).join('');
+  }).join('');
 }
 
 function setupInventoryEvents() {
-    // Search
-    const searchInput = $('#inv-search');
-    if (searchInput) {
-        searchInput.addEventListener('input', () => {
-            const query = searchInput.value.toLowerCase();
-            const data = loadData();
-            const filtered = data.products.filter(p =>
-                p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query)
-            );
-            renderTableRows(filtered);
-        });
+  // Search
+  const searchInput = $('#inv-search');
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value.toLowerCase();
+      const data = loadData();
+      const filtered = data.products.filter(p =>
+        p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query)
+      );
+      renderTableRows(filtered);
+    });
+  }
+
+  // Add Product
+  $('#add-product-btn')?.addEventListener('click', () => showProductModal());
+
+  // Bulk Edit Toggle
+  $('#bulk-edit-btn')?.addEventListener('click', () => {
+    bulkMode = !bulkMode;
+    $$('.bulk-col').forEach(el => el.classList.toggle('hidden', !bulkMode));
+    $$('.bulk-action').forEach(el => el.classList.toggle('hidden', !bulkMode));
+    $('#bulk-edit-btn').textContent = bulkMode ? 'Cancel Bulk' : 'Bulk Edit';
+  });
+
+  // Select All
+  $('#select-all')?.addEventListener('change', (e) => {
+    $$('.row-check').forEach(cb => {
+      cb.checked = e.target.checked;
+      if (e.target.checked) selectedIds.add(cb.dataset.id);
+      else selectedIds.delete(cb.dataset.id);
+    });
+  });
+
+  // Bulk Delete
+  $('#bulk-delete-btn')?.addEventListener('click', () => {
+    if (selectedIds.size === 0) return showToast('Select items first', 'warning');
+    let data = loadData();
+    selectedIds.forEach(id => { data = deleteProduct(data, id); });
+    selectedIds.clear();
+    renderInventory();
+    showToast('Items deleted', 'success');
+  });
+
+  // Row checkboxes
+  document.addEventListener('change', (e) => {
+    if (e.target.classList.contains('row-check')) {
+      if (e.target.checked) selectedIds.add(e.target.dataset.id);
+      else selectedIds.delete(e.target.dataset.id);
     }
+  });
 
-    // Add Product
-    $('#add-product-btn')?.addEventListener('click', () => showProductModal());
+  // Edit buttons
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.edit-product-btn');
+    if (btn) {
+      const data = loadData();
+      const product = data.products.find(p => p.id === btn.dataset.id);
+      if (product) showProductModal(product);
+    }
+  });
 
-    // Bulk Edit Toggle
-    $('#bulk-edit-btn')?.addEventListener('click', () => {
-        bulkMode = !bulkMode;
-        $$('.bulk-col').forEach(el => el.classList.toggle('hidden', !bulkMode));
-        $$('.bulk-action').forEach(el => el.classList.toggle('hidden', !bulkMode));
-        $('#bulk-edit-btn').textContent = bulkMode ? 'Cancel Bulk' : 'Bulk Edit';
-    });
-
-    // Select All
-    $('#select-all')?.addEventListener('change', (e) => {
-        $$('.row-check').forEach(cb => {
-            cb.checked = e.target.checked;
-            if (e.target.checked) selectedIds.add(cb.dataset.id);
-            else selectedIds.delete(cb.dataset.id);
-        });
-    });
-
-    // Bulk Delete
-    $('#bulk-delete-btn')?.addEventListener('click', () => {
-        if (selectedIds.size === 0) return showToast('Select items first', 'warning');
-        let data = loadData();
-        selectedIds.forEach(id => { data = deleteProduct(data, id); });
-        selectedIds.clear();
-        renderInventory();
-        showToast('Items deleted', 'success');
-    });
-
-    // Row checkboxes
-    document.addEventListener('change', (e) => {
-        if (e.target.classList.contains('row-check')) {
-            if (e.target.checked) selectedIds.add(e.target.dataset.id);
-            else selectedIds.delete(e.target.dataset.id);
-        }
-    });
-
-    // Edit buttons
-    document.addEventListener('click', (e) => {
-        const btn = e.target.closest('.edit-product-btn');
-        if (btn) {
-            const data = loadData();
-            const product = data.products.find(p => p.id === btn.dataset.id);
-            if (product) showProductModal(product);
-        }
-    });
-
-    // Export
-    $('#export-excel-btn')?.addEventListener('click', exportToCSV);
+  // Export
+  $('#export-excel-btn')?.addEventListener('click', exportToCSV);
 }
 
 function showProductModal(existingProduct = null) {
-    const isEdit = !!existingProduct;
-    const p = existingProduct || { name: '', category: '', stock: 0, cost: 0, selling: 0 };
+  const isEdit = !!existingProduct;
+  const p = existingProduct || { name: '', category: '', stock: 0, cost: 0, selling: 0 };
 
-    // Remove existing modal
-    document.querySelector('.modal-overlay.product-modal')?.remove();
+  // Remove existing modal
+  document.querySelector('.modal-overlay.product-modal')?.remove();
 
-    const overlay = document.createElement('div');
-    overlay.className = 'modal-overlay product-modal open';
-    overlay.innerHTML = `
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay product-modal open';
+  overlay.innerHTML = `
     <div class="modal">
       <div class="modal-header">
         <h3 class="modal-title">${isEdit ? 'Edit Product' : 'Add New Product'}</h3>
@@ -224,80 +224,123 @@ function showProductModal(existingProduct = null) {
     </div>
   `;
 
-    document.body.appendChild(overlay);
+  document.body.appendChild(overlay);
 
-    // Auto margin calc
-    const costInput = overlay.querySelector('#prod-cost');
-    const sellingInput = overlay.querySelector('#prod-selling');
-    const marginPreview = overlay.querySelector('#prod-margin-preview');
+  // Auto margin calc
+  const costInput = overlay.querySelector('#prod-cost');
+  const sellingInput = overlay.querySelector('#prod-selling');
+  const marginPreview = overlay.querySelector('#prod-margin-preview');
 
-    const updateMargin = () => {
-        const m = calcMargin(Number(costInput.value), Number(sellingInput.value));
-        const cls = m >= 30 ? 'text-success' : m >= 15 ? 'text-warning' : 'text-danger';
-        marginPreview.innerHTML = `Margin: <strong class="${cls}">${m}%</strong>`;
-    };
-    costInput.addEventListener('input', updateMargin);
-    sellingInput.addEventListener('input', updateMargin);
+  const updateMargin = () => {
+    const m = calcMargin(Number(costInput.value), Number(sellingInput.value));
+    const cls = m >= 30 ? 'text-success' : m >= 15 ? 'text-warning' : 'text-danger';
+    marginPreview.innerHTML = `Margin: <strong class="${cls}">${m}%</strong>`;
+  };
+  costInput.addEventListener('input', updateMargin);
+  sellingInput.addEventListener('input', updateMargin);
 
-    // Close
-    overlay.querySelector('#close-product-modal').addEventListener('click', () => overlay.remove());
-    overlay.querySelector('#cancel-prod-btn').addEventListener('click', () => overlay.remove());
-    overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.remove(); });
+  // Close
+  overlay.querySelector('#close-product-modal').addEventListener('click', () => overlay.remove());
+  overlay.querySelector('#cancel-prod-btn').addEventListener('click', () => overlay.remove());
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.remove(); });
 
-    // Delete
-    overlay.querySelector('#delete-prod-btn')?.addEventListener('click', () => {
-        let data = loadData();
-        deleteProduct(data, existingProduct.id);
-        overlay.remove();
-        renderInventory();
-        showToast('Product deleted', 'success');
-    });
+  // Delete
+  overlay.querySelector('#delete-prod-btn')?.addEventListener('click', () => {
+    let data = loadData();
+    deleteProduct(data, existingProduct.id);
+    overlay.remove();
+    renderInventory();
+    showToast('Product deleted', 'success');
+  });
 
-    // Save
-    overlay.querySelector('#save-prod-btn').addEventListener('click', () => {
-        const name = overlay.querySelector('#prod-name').value.trim();
-        const category = overlay.querySelector('#prod-category').value.trim();
-        const stock = Number(overlay.querySelector('#prod-stock').value);
-        const cost = Number(overlay.querySelector('#prod-cost').value);
-        const selling = Number(overlay.querySelector('#prod-selling').value);
+  // Save
+  overlay.querySelector('#save-prod-btn').addEventListener('click', () => {
+    const name = overlay.querySelector('#prod-name').value.trim();
+    const category = overlay.querySelector('#prod-category').value.trim();
+    const stock = Number(overlay.querySelector('#prod-stock').value);
+    const cost = Number(overlay.querySelector('#prod-cost').value);
+    const selling = Number(overlay.querySelector('#prod-selling').value);
 
-        if (!name) return showToast('Enter product name', 'warning');
-        if (selling <= 0) return showToast('Enter selling price', 'warning');
+    if (!name) return showToast('Enter product name', 'warning');
+    if (selling <= 0) return showToast('Enter selling price', 'warning');
 
-        let data = loadData();
+    let data = loadData();
 
-        if (isEdit) {
-            updateProduct(data, existingProduct.id, { name, category, stock, cost, selling });
-            showToast('Product updated!', 'success');
-        } else {
-            addProduct(data, { id: generateId(), name, category, stock, cost, selling, image: '' });
-            showToast('Product added!', 'success');
-        }
+    if (isEdit) {
+      updateProduct(data, existingProduct.id, { name, category, stock, cost, selling });
+      showToast('Product updated!', 'success');
+    } else {
+      addProduct(data, { id: generateId(), name, category, stock, cost, selling, image: '' });
+      showToast('Product added!', 'success');
+    }
 
-        overlay.remove();
-        renderInventory();
-    });
+    overlay.remove();
+    renderInventory();
+  });
 }
 
 function exportToCSV() {
-    const data = loadData();
+  const data = loadData();
 
-    // Products CSV
-    let csv = 'Product Name,Category,Stock,Cost Price,Selling Price,Margin %\n';
-    data.products.forEach(p => {
-        csv += `"${p.name}","${p.category}",${p.stock},${p.cost},${p.selling},${calcMargin(p.cost, p.selling)}\n`;
-    });
+  if (data.products.length === 0 && data.sales.length === 0) {
+    showToast('No data to export yet!', 'warning');
+    return;
+  }
 
-    csv += '\n\nSales History\n';
-    csv += 'Date,Product,Category,Quantity,Revenue,Profit\n';
+  // Build an HTML table that Excel opens natively as .xls
+  let html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+<head><meta charset="UTF-8"><style>
+  th { background: #6c63ff; color: #fff; font-weight: bold; padding: 8px; }
+  td { padding: 6px 8px; border: 1px solid #ddd; }
+  .section-title { background: #f0f0f0; font-weight: bold; font-size: 14px; padding: 8px; }
+  .summary-label { font-weight: bold; }
+</style></head><body>`;
+
+  // Products table
+  html += `<h2>Inventory</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+  <tr><th>Product Name</th><th>Category</th><th>Stock</th><th>Cost Price (₹)</th><th>Selling Price (₹)</th><th>Margin %</th></tr>`;
+  data.products.forEach(p => {
+    html += `<tr><td>${p.name}</td><td>${p.category}</td><td>${p.stock}</td><td>${p.cost}</td><td>${p.selling}</td><td>${calcMargin(p.cost, p.selling)}</td></tr>`;
+  });
+  html += `</table><br/>`;
+
+  // Sales table
+  if (data.sales.length > 0) {
+    html += `<h2>Sales History</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+  <tr><th>Date</th><th>Product</th><th>Category</th><th>Quantity</th><th>Revenue (₹)</th><th>Profit (₹)</th></tr>`;
     data.sales.slice(-100).forEach(s => {
-        csv += `${s.date},"${s.productName}","${s.category}",${s.quantity},${s.revenue},${s.profit}\n`;
+      html += `<tr><td>${s.date}</td><td>${s.productName}</td><td>${s.category}</td><td>${s.quantity}</td><td>${s.revenue}</td><td>${s.profit}</td></tr>`;
     });
+    html += `</table><br/>`;
+  }
 
-    const totalRevenue = data.sales.reduce((s, v) => s + v.revenue, 0);
-    const totalProfit = data.sales.reduce((s, v) => s + v.profit, 0);
-    csv += `\n\nSummary\nTotal Revenue,${totalRevenue}\nTotal Profit,${totalProfit}\nTotal Products,${data.products.length}\nTotal Customers,${data.customers.length}\n`;
+  // Customers table
+  if (data.customers.length > 0) {
+    html += `<h2>Customers</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+  <tr><th>Name</th><th>Phone</th><th>Tag</th><th>Total Spent (₹)</th><th>Last Purchase</th></tr>`;
+    data.customers.forEach(c => {
+      html += `<tr><td>${c.name}</td><td>${c.phone || 'N/A'}</td><td>${c.tag || 'regular'}</td><td>${c.totalSpent || 0}</td><td>${c.lastPurchase || 'N/A'}</td></tr>`;
+    });
+    html += `</table><br/>`;
+  }
 
-    downloadFile(csv, 'optiassist_data.csv');
-    showToast('Data exported successfully!', 'success');
+  // Summary
+  const totalRevenue = data.sales.reduce((s, v) => s + v.revenue, 0);
+  const totalProfit = data.sales.reduce((s, v) => s + v.profit, 0);
+  html += `<h2>Summary</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+  <tr><td class="summary-label">Total Revenue</td><td>₹${totalRevenue.toLocaleString('en-IN')}</td></tr>
+  <tr><td class="summary-label">Total Profit</td><td>₹${totalProfit.toLocaleString('en-IN')}</td></tr>
+  <tr><td class="summary-label">Total Products</td><td>${data.products.length}</td></tr>
+  <tr><td class="summary-label">Total Customers</td><td>${data.customers.length}</td></tr>
+  <tr><td class="summary-label">Total Sales</td><td>${data.sales.length}</td></tr>
+</table>`;
+
+  html += `</body></html>`;
+
+  downloadFile(html, 'optiassist_data.xls', 'application/vnd.ms-excel');
+  showToast('Excel file downloaded!', 'success');
 }

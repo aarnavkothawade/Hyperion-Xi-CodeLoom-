@@ -3,7 +3,7 @@
 ============================================= */
 
 import { $, $$, showToast } from './utils.js';
-import { loadData, saveData, seedSampleData } from './data.js';
+import { loadData, saveData } from './data.js';
 
 let currentStep = 1;
 let answers = { businessType: '', trackingMethod: '', deliversLocally: false };
@@ -108,8 +108,7 @@ function completeOnboarding(onComplete) {
     data.trackingMethod = answers.trackingMethod;
     data.deliversLocally = answers.deliversLocally;
 
-    // Seed sample data based on business type
-    data = seedSampleData(data, answers.businessType);
+    // No sample data — user starts fresh with empty products/customers/sales
     saveData(data);
 
     // Hide overlay
@@ -121,3 +120,4 @@ function completeOnboarding(onComplete) {
 
     if (onComplete) onComplete(data);
 }
+

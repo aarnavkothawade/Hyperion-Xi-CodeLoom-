@@ -47,9 +47,9 @@
   --border-radius-lg: 16px;
   --border-radius-xl: 24px;
   --border-radius-full: 9999px;
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
-  --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
-  --shadow-lg: 0 8px 30px rgba(0,0,0,0.08);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.08);
   --shadow-glow: 0 0 20px rgba(108, 71, 255, 0.12);
 
   /* --- Dot Background --- */
@@ -85,10 +85,10 @@
   --text-tertiary: #6B7280;
   --text-inverse: #0F1117;
 
-  /* --- Brand / Accent --- */
-  --accent-primary: #A78BFA;
-  --accent-primary-hover: #8B5CF6;
-  --accent-primary-light: rgba(167, 139, 250, 0.12);
+  /* --- Brand / Accent (Gold in dark mode) --- */
+  --accent-primary: #FBBF24;
+  --accent-primary-hover: #F59E0B;
+  --accent-primary-light: rgba(251, 191, 36, 0.12);
   --accent-secondary: #34D399;
   --accent-secondary-light: rgba(52, 211, 153, 0.12);
 
@@ -107,25 +107,25 @@
 
   /* --- Borders & Shadows --- */
   --border-color: #2A2D37;
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
-  --shadow-md: 0 4px 12px rgba(0,0,0,0.3);
-  --shadow-lg: 0 8px 30px rgba(0,0,0,0.4);
-  --shadow-glow: 0 0 20px rgba(167, 139, 250, 0.15);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 20px rgba(251, 191, 36, 0.15);
 
   /* --- Dot Background --- */
-  --dot-color: rgba(167, 139, 250, 0.06);
-  --dot-active-color: rgba(167, 139, 250, 0.2);
+  --dot-color: rgba(251, 191, 36, 0.06);
+  --dot-active-color: rgba(251, 191, 36, 0.2);
 
   /* --- Chart --- */
-  --chart-line: #A78BFA;
-  --chart-fill: rgba(167, 139, 250, 0.15);
-  --chart-bar: #A78BFA;
+  --chart-line: #FBBF24;
+  --chart-fill: rgba(251, 191, 36, 0.15);
+  --chart-bar: #FBBF24;
   --chart-bar-secondary: #2A2D37;
 
   /* --- Nav --- */
   --nav-bg: #181B23;
   --nav-border: #2A2D37;
-  --nav-active: #A78BFA;
+  --nav-active: #FBBF24;
   --nav-inactive: #6B7280;
 }
 
@@ -134,14 +134,22 @@
 ============================================= */
 :root {
   --font-family: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-size-xs: 0.75rem;    /* 12px */
-  --font-size-sm: 0.8125rem;  /* 13px */
-  --font-size-base: 0.9375rem;/* 15px */
-  --font-size-md: 1.0625rem;  /* 17px */
-  --font-size-lg: 1.25rem;    /* 20px */
-  --font-size-xl: 1.5rem;     /* 24px */
-  --font-size-2xl: 1.875rem;  /* 30px */
-  --font-size-3xl: 2.25rem;   /* 36px */
+  --font-size-xs: 0.75rem;
+  /* 12px */
+  --font-size-sm: 0.8125rem;
+  /* 13px */
+  --font-size-base: 0.9375rem;
+  /* 15px */
+  --font-size-md: 1.0625rem;
+  /* 17px */
+  --font-size-lg: 1.25rem;
+  /* 20px */
+  --font-size-xl: 1.5rem;
+  /* 24px */
+  --font-size-2xl: 1.875rem;
+  /* 30px */
+  --font-size-3xl: 2.25rem;
+  /* 36px */
   --font-weight-normal: 400;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;

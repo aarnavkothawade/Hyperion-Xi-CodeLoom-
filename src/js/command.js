@@ -7,7 +7,7 @@ import { loadData, saveData, recordSale, addProduct } from './data.js';
 
 const PLACEHOLDERS = [
     'Sold 5 boxes...',
-    'Add new product...',
+    'add Grains - Rice 5kg - 320',
     'Draft a WhatsApp promo...',
     'Show today\'s profit...',
     'Check low stock items...',
@@ -66,9 +66,56 @@ function startPlaceholderCycle(input) {
     }, 3000);
 }
 
+/**
+ * Parse the "add" command with format: Category - Product Name - Cost
+ * Examples:
+ *   "add Grains - Basmati Rice 5kg - 320"
+ *   "add product Electronics - Bluetooth Speaker - 1500"
+ *   "add item Snacks - Chips Pack - 20"
+ */
+function parseAddProduct(text) {
+    // Strip "add", "product", "item", "a", "new" keywords from the start
+    let cleaned = text.replace(/^add\s+(?:a\s+)?(?:new\s+)?(?:product|item)?\s*/i, '').trim();
+
+    // Split by " - " (dash with spaces) or just "-" 
+    const parts = cleaned.split(/\s*-\s*/);
+
+    if (parts.length >= 3) {
+        // Format: Category - Name - Cost
+        const category = parts[0].trim();
+        const name = parts[1].trim();
+        const costStr = parts[2].trim().replace(/[₹,rs\.inr\s]/gi, '');
+        const cost = parseInt(costStr) || 100;
+
+        if (category && name) {
+            return {
+                category: category.charAt(0).toUpperCase() + category.slice(1),
+                name: name.charAt(0).toUpperCase() + name.slice(1),
+                cost: cost
+            };
+        }
+    } else if (parts.length === 2) {
+        // Format: Name - Cost (category defaults to Uncategorized)
+        const name = parts[0].trim();
+        const costStr = parts[1].trim().replace(/[₹,rs\.inr\s]/gi, '');
+        const cost = parseInt(costStr);
+
+        if (name && cost) {
+            return {
+                category: 'Uncategorized',
+                name: name.charAt(0).toUpperCase() + name.slice(1),
+                cost: cost
+            };
+        }
+    }
+
+    return null;
+}
+
 function processCommand(input, refreshDashboard) {
-    const text = input.value.trim().toLowerCase();
-    if (!text) return;
+    const rawText = input.value.trim();
+    if (!rawText) return;
+    const text = rawText.toLowerCase();
 
     const responseEl = $('#command-response');
     let response = '';
@@ -80,27 +127,31 @@ function processCommand(input, refreshDashboard) {
         const qty = parseInt(match[1]);
         const itemHint = match[2]?.trim() || '';
 
-        // Find matching product
-        const product = data.products.find(p =>
-            p.name.toLowerCase().includes(itemHint) ||
-            p.category.toLowerCase().includes(itemHint)
-        ) || data.products[0];
+        if (data.products.length === 0) {
+            response = '📦 No products in your inventory yet. Add products first in the Inventory tab, then record sales here.';
+        } else {
+            // Find matching product
+            const product = data.products.find(p =>
+                p.name.toLowerCase().includes(itemHint) ||
+                p.category.toLowerCase().includes(itemHint)
+            ) || data.products[0];
 
-        if (product) {
-            const sale = {
-                id: generateId(),
-                productId: product.id,
-                productName: product.name,
-                category: product.category,
-                quantity: qty,
-                costPrice: product.cost,
-                sellingPrice: product.selling,
-                revenue: qty * product.selling,
-                profit: qty * (product.selling - product.cost),
-                date: new Date().toISOString().split('T')[0]
-            };
-            recordSale(data, sale);
-            response = `✅ Recorded: Sold ${qty}x ${product.name} for ${formatCurrency(sale.revenue)}. Profit: ${formatCurrency(sale.profit)}`;
+            if (product) {
+                const sale = {
+                    id: generateId(),
+                    productId: product.id,
+                    productName: product.name,
+                    category: product.category,
+                    quantity: qty,
+                    costPrice: product.cost,
+                    sellingPrice: product.selling,
+                    revenue: qty * product.selling,
+                    profit: qty * (product.selling - product.cost),
+                    date: new Date().toISOString().split('T')[0]
+                };
+                recordSale(data, sale);
+                response = `✅ Recorded: Sold ${qty}x ${product.name} for ${formatCurrency(sale.revenue)}. Profit: ${formatCurrency(sale.profit)}`;
+            }
         }
     } else if (text.includes('profit') || text.includes('earnings')) {
         const today = new Date().toISOString().split('T')[0];
@@ -112,40 +163,51 @@ function processCommand(input, refreshDashboard) {
         const lowStock = data.products.filter(p => p.stock <= 5);
         if (lowStock.length > 0) {
             response = `⚠️ Low Stock Alert (${lowStock.length} items):\n${lowStock.map(p => `• ${p.name}: ${p.stock} left`).join('\n')}`;
+        } else if (data.products.length === 0) {
+            response = '📦 No products in your inventory yet. Add products in the Inventory tab.';
         } else {
             response = '✅ All products are well-stocked!';
         }
-    } else if (text.includes('add') && (text.includes('product') || text.includes('item'))) {
-        // Try to parse: "Add 20 kg scrap paper at ₹15 cost"
-        const addMatch = text.match(/add\s+(.+?)(?:\s+at\s+(?:₹|rs\.?|inr)?\s*(\d+))?(?:\s+cost)?$/i);
-        if (addMatch) {
-            const name = addMatch[1].trim();
-            const cost = addMatch[2] ? parseInt(addMatch[2]) : 100;
+    } else if (text.includes('add') && (text.includes('product') || text.includes('item') || text.includes('-'))) {
+        // Parse: "add Category - Product Name - Cost"
+        const parsed = parseAddProduct(rawText);
+
+        if (parsed) {
             const newProduct = {
                 id: generateId(),
-                name: name.charAt(0).toUpperCase() + name.slice(1),
-                category: 'Uncategorized',
+                name: parsed.name,
+                category: parsed.category,
                 stock: 10,
-                cost: cost,
-                selling: Math.round(cost * 1.4),
+                cost: parsed.cost,
+                selling: Math.round(parsed.cost * 1.4),
                 image: ''
             };
             addProduct(data, newProduct);
-            response = `✅ Added "${newProduct.name}" — Cost: ${formatCurrency(cost)}, Selling: ${formatCurrency(newProduct.selling)}. Edit in Inventory to adjust.`;
+            response = `✅ Added "${newProduct.name}"\n• Category: ${newProduct.category}\n• Cost: ${formatCurrency(parsed.cost)}\n• Selling: ${formatCurrency(newProduct.selling)}\n\nEdit in Inventory to adjust stock or prices.`;
+        } else {
+            response = '🤖 To add a product, use this format:\n\n📝 Category - Product Name - Cost\n\nExamples:\n• "add Grains - Basmati Rice 5kg - 320"\n• "add Electronics - Bluetooth Speaker - 1500"\n• "add Snacks - Chips Pack - 20"';
         }
     } else if (text.includes('whatsapp') || text.includes('promo') || text.includes('message')) {
-        const topProduct = data.products.reduce((best, p) => {
-            const margin = ((p.selling - p.cost) / p.selling) * 100;
-            const bestMargin = best ? ((best.selling - best.cost) / best.selling) * 100 : 0;
-            return margin > bestMargin ? p : best;
-        }, null);
+        if (data.products.length === 0) {
+            response = '📱 Add some products in the Inventory tab first, then I can draft a promo message for you!';
+        } else {
+            const topProduct = data.products.reduce((best, p) => {
+                const margin = ((p.selling - p.cost) / p.selling) * 100;
+                const bestMargin = best ? ((best.selling - best.cost) / best.selling) * 100 : 0;
+                return margin > bestMargin ? p : best;
+            }, null);
 
-        response = `📱 WhatsApp Promo Draft:\n\n"Hello! 🙏 Fresh stock available at great prices.\n🔥 ${topProduct ? topProduct.name + ' — just ' + formatCurrency(topProduct.selling) : 'Special deals today'}!\nOrder now via WhatsApp for quick delivery. 🚚"\n\n→ Go to Reach Customers to send this!`;
+            response = `📱 WhatsApp Promo Draft:\n\n"Hello! 🙏 Fresh stock available at great prices.\n🔥 ${topProduct ? topProduct.name + ' — just ' + formatCurrency(topProduct.selling) : 'Special deals today'}!\nOrder now via WhatsApp for quick delivery. 🚚"\n\n→ Go to Reach Customers to send this!`;
+        }
     } else if (text.includes('top customer') || text.includes('best customer')) {
-        const top = [...data.customers].sort((a, b) => b.totalSpent - a.totalSpent).slice(0, 3);
-        response = `👥 Top Customers:\n${top.map((c, i) => `${i + 1}. ${c.name} — ${formatCurrency(c.totalSpent)} total`).join('\n')}`;
+        if (data.customers.length === 0) {
+            response = '👥 No customers added yet. Add customers in the Customers tab.';
+        } else {
+            const top = [...data.customers].sort((a, b) => b.totalSpent - a.totalSpent).slice(0, 3);
+            response = `👥 Top Customers:\n${top.map((c, i) => `${i + 1}. ${c.name} — ${formatCurrency(c.totalSpent)} total`).join('\n')}`;
+        }
     } else {
-        response = `🤖 I understand these commands:\n• "Sold 5 boxes" — Record a sale\n• "Show today's profit" — View earnings\n• "Check low stock" — See alerts\n• "Add product name at ₹price cost" — Add item\n• "Draft WhatsApp promo" — Generate message\n• "Top customers" — See best buyers`;
+        response = `🤖 I understand these commands:\n• "Sold 5 boxes" — Record a sale\n• "Show today's profit" — View earnings\n• "Check low stock" — See alerts\n• "add Category - Name - Cost" — Add item\n• "Draft WhatsApp promo" — Generate message\n• "Top customers" — See best buyers`;
     }
 
     // Show response

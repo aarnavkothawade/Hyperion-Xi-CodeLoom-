@@ -8,17 +8,17 @@ import { loadData, saveData, addCustomer, updateCustomer, getDaysAgo } from './d
 let activeFilter = 'all';
 
 export function renderCRM() {
-    const data = loadData();
-    const container = $('#crm-section');
-    if (!container) return;
+  const data = loadData();
+  const container = $('#crm-section');
+  if (!container) return;
 
-    // Stats
-    const total = data.customers.length;
-    const frequent = data.customers.filter(c => c.tag === 'frequent').length;
-    const inactive = data.customers.filter(c => c.lastPurchase < getDaysAgo(30)).length;
-    const totalSpent = data.customers.reduce((s, c) => s + c.totalSpent, 0);
+  // Stats
+  const total = data.customers.length;
+  const frequent = data.customers.filter(c => c.tag === 'frequent').length;
+  const inactive = data.customers.filter(c => c.lastPurchase < getDaysAgo(30)).length;
+  const totalSpent = data.customers.reduce((s, c) => s + c.totalSpent, 0);
 
-    container.innerHTML = `
+  container.innerHTML = `
     <div class="section-header">
       <div>
         <h2 class="section-title">👥 Customers</h2>
@@ -61,30 +61,30 @@ export function renderCRM() {
     </div>
   `;
 
-    renderCustomerList(data.customers);
-    setupCRMEvents();
+  renderCustomerList(data.customers);
+  setupCRMEvents();
 }
 
 function renderCustomerList(customers) {
-    const listEl = $('#customer-list');
-    if (!listEl) return;
+  const listEl = $('#customer-list');
+  if (!listEl) return;
 
-    const filtered = activeFilter === 'all' ? customers :
-        activeFilter === 'inactive' ? customers.filter(c => c.lastPurchase < getDaysAgo(30)) :
-            customers.filter(c => c.tag === activeFilter);
+  const filtered = activeFilter === 'all' ? customers :
+    activeFilter === 'inactive' ? customers.filter(c => c.lastPurchase < getDaysAgo(30)) :
+      customers.filter(c => c.tag === activeFilter);
 
-    if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="empty-state"><p>No customers in this category</p></div>`;
-        return;
-    }
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<div class="empty-state"><p>No customers in this category</p></div>`;
+    return;
+  }
 
-    listEl.innerHTML = filtered.map(c => {
-        const initials = c.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
-        const returnLevel = c.frequency >= 8 ? 'high' : c.frequency >= 4 ? 'medium' : 'low';
-        const returnLabel = returnLevel === 'high' ? 'Likely to return' : returnLevel === 'medium' ? 'May return' : 'Needs attention';
-        const isInactive = c.lastPurchase < getDaysAgo(30);
+  listEl.innerHTML = filtered.map(c => {
+    const initials = c.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+    const returnLevel = c.frequency >= 8 ? 'high' : c.frequency >= 4 ? 'medium' : 'low';
+    const returnLabel = returnLevel === 'high' ? 'Likely to return' : returnLevel === 'medium' ? 'May return' : 'Needs attention';
+    const isInactive = c.lastPurchase < getDaysAgo(30);
 
-        return `
+    return `
       <div class="card customer-card" data-id="${c.id}">
         <div class="customer-avatar">${initials}</div>
         <div class="customer-info">
@@ -104,43 +104,43 @@ function renderCustomerList(customers) {
         </div>
       </div>
     `;
-    }).join('');
+  }).join('');
 }
 
 function setupCRMEvents() {
-    // Filter tags
-    $$('.filter-tag').forEach(tag => {
-        tag.addEventListener('click', () => {
-            activeFilter = tag.dataset.filter;
-            $$('.filter-tag').forEach(t => t.classList.remove('active'));
-            tag.classList.add('active');
-            renderCustomerList(loadData().customers);
-        });
+  // Filter tags
+  $$('.filter-tag').forEach(tag => {
+    tag.addEventListener('click', () => {
+      activeFilter = tag.dataset.filter;
+      $$('.filter-tag').forEach(t => t.classList.remove('active'));
+      tag.classList.add('active');
+      renderCustomerList(loadData().customers);
     });
+  });
 
-    // Add customer
-    $('#add-customer-btn')?.addEventListener('click', () => showCustomerModal());
+  // Add customer
+  $('#add-customer-btn')?.addEventListener('click', () => showCustomerModal());
 
-    // Click to edit
-    document.addEventListener('click', (e) => {
-        const card = e.target.closest('.customer-card');
-        if (card && card.dataset.id) {
-            const data = loadData();
-            const customer = data.customers.find(c => c.id === card.dataset.id);
-            if (customer) showCustomerModal(customer);
-        }
-    });
+  // Click to edit
+  document.addEventListener('click', (e) => {
+    const card = e.target.closest('.customer-card');
+    if (card && card.dataset.id) {
+      const data = loadData();
+      const customer = data.customers.find(c => c.id === card.dataset.id);
+      if (customer) showCustomerModal(customer);
+    }
+  });
 }
 
 function showCustomerModal(existing = null) {
-    const isEdit = !!existing;
-    const c = existing || { name: '', phone: '', lastPurchase: new Date().toISOString().split('T')[0], frequency: 0, totalSpent: 0, tag: 'frequent' };
+  const isEdit = !!existing;
+  const c = existing || { name: '', phone: '', lastPurchase: new Date().toISOString().split('T')[0], frequency: 0, totalSpent: 0, tag: 'frequent' };
 
-    document.querySelector('.modal-overlay.customer-modal')?.remove();
+  document.querySelector('.modal-overlay.customer-modal')?.remove();
 
-    const overlay = document.createElement('div');
-    overlay.className = 'modal-overlay customer-modal open';
-    overlay.innerHTML = `
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay customer-modal open';
+  overlay.innerHTML = `
     <div class="modal">
       <div class="modal-header">
         <h3 class="modal-title">${isEdit ? 'Edit Customer' : 'Add Customer'}</h3>
@@ -149,11 +149,11 @@ function showCustomerModal(existing = null) {
       <div class="modal-body">
         <div class="input-group">
           <label class="input-label">Customer Name</label>
-          <input class="input-field" type="text" id="cust-name" value="${c.name}" placeholder="e.g., Ramesh Kumar">
+          <input class="input-field" type="text" id="cust-name" value="${c.name}" placeholder="e.g., Customer Name">
         </div>
         <div class="input-group">
           <label class="input-label">Phone Number</label>
-          <input class="input-field" type="tel" id="cust-phone" value="${c.phone}" placeholder="e.g., 9876543210">
+          <input class="input-field" type="tel" id="cust-phone" value="${c.phone}" placeholder="e.g., 98XXXXXXXX">
         </div>
         <div class="input-group">
           <label class="input-label">Last Purchase Date</label>
@@ -185,36 +185,36 @@ function showCustomerModal(existing = null) {
     </div>
   `;
 
-    document.body.appendChild(overlay);
+  document.body.appendChild(overlay);
 
-    overlay.querySelector('#close-cust-modal').addEventListener('click', () => overlay.remove());
-    overlay.querySelector('#cancel-cust-btn').addEventListener('click', () => overlay.remove());
-    overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.remove(); });
+  overlay.querySelector('#close-cust-modal').addEventListener('click', () => overlay.remove());
+  overlay.querySelector('#cancel-cust-btn').addEventListener('click', () => overlay.remove());
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.remove(); });
 
-    overlay.querySelector('#save-cust-btn').addEventListener('click', () => {
-        const name = overlay.querySelector('#cust-name').value.trim();
-        const phone = overlay.querySelector('#cust-phone').value.trim();
-        if (!name) return showToast('Enter customer name', 'warning');
+  overlay.querySelector('#save-cust-btn').addEventListener('click', () => {
+    const name = overlay.querySelector('#cust-name').value.trim();
+    const phone = overlay.querySelector('#cust-phone').value.trim();
+    if (!name) return showToast('Enter customer name', 'warning');
 
-        const custData = {
-            name,
-            phone,
-            lastPurchase: overlay.querySelector('#cust-last').value,
-            frequency: Number(overlay.querySelector('#cust-freq').value),
-            totalSpent: Number(overlay.querySelector('#cust-spent').value),
-            tag: overlay.querySelector('#cust-tag').value
-        };
+    const custData = {
+      name,
+      phone,
+      lastPurchase: overlay.querySelector('#cust-last').value,
+      frequency: Number(overlay.querySelector('#cust-freq').value),
+      totalSpent: Number(overlay.querySelector('#cust-spent').value),
+      tag: overlay.querySelector('#cust-tag').value
+    };
 
-        let data = loadData();
-        if (isEdit) {
-            updateCustomer(data, existing.id, custData);
-            showToast('Customer updated!', 'success');
-        } else {
-            addCustomer(data, { id: generateId(), ...custData });
-            showToast('Customer added!', 'success');
-        }
+    let data = loadData();
+    if (isEdit) {
+      updateCustomer(data, existing.id, custData);
+      showToast('Customer updated!', 'success');
+    } else {
+      addCustomer(data, { id: generateId(), ...custData });
+      showToast('Customer added!', 'success');
+    }
 
-        overlay.remove();
-        renderCRM();
-    });
+    overlay.remove();
+    renderCRM();
+  });
 }

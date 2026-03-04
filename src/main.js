@@ -13,6 +13,7 @@ import './css/inventory.css';
 import './css/crm.css';
 import './css/whatsapp.css';
 import './css/reports.css';
+import './css/auth.css';
 
 import { $, $$ } from './js/utils.js';
 import { initTheme, toggleTheme } from './js/theme.js';
@@ -26,6 +27,7 @@ import { renderCRM } from './js/crm.js';
 import { renderWhatsApp } from './js/whatsapp.js';
 import { renderReports } from './js/reports.js';
 import { loadData } from './js/data.js';
+import { initAuth, signOut as doSignOut } from './js/auth.js';
 
 // ---- Initialization ----
 document.addEventListener('DOMContentLoaded', () => {
@@ -35,16 +37,25 @@ document.addEventListener('DOMContentLoaded', () => {
   // Theme Toggle
   $('#theme-toggle')?.addEventListener('click', toggleTheme);
 
+  // Sign Out
+  $('#sign-out-btn')?.addEventListener('click', () => {
+    doSignOut();
+    location.reload();
+  });
+
   // Navigation
   setupNavigation();
 
-  // Check onboarding
-  const data = loadData();
-  if (!data.onboardingComplete) {
-    initOnboarding(onOnboardingComplete);
-  } else {
-    bootDashboard();
-  }
+  // Auth gate — show login first, then boot app
+  initAuth((userId) => {
+    // User is authenticated, check onboarding
+    const data = loadData();
+    if (!data.onboardingComplete) {
+      initOnboarding(onOnboardingComplete);
+    } else {
+      bootDashboard();
+    }
+  });
 });
 
 function onOnboardingComplete(data) {

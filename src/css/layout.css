@@ -48,16 +48,15 @@
 }
 
 .app-header__logo-icon {
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
     border-radius: var(--border-radius-sm);
     background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #fff;
-    font-weight: var(--font-weight-bold);
-    font-size: var(--font-size-sm);
+    font-size: 20px;
+    line-height: 1;
 }
 
 .app-header__logo-text {
@@ -68,6 +67,17 @@
 
 .app-header__logo-text span {
     color: var(--accent-primary);
+}
+
+.app-header__logo-text small {
+    font-size: 10px;
+    font-weight: var(--font-weight-bold);
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    color: #fff;
+    padding: 2px 5px;
+    border-radius: 4px;
+    vertical-align: super;
+    letter-spacing: 0.5px;
 }
 
 .app-header__actions {
@@ -100,6 +110,7 @@
     max-width: 1200px;
     width: 100%;
     margin: 0 auto;
+    box-sizing: border-box;
 }
 
 /* Bottom Navigation (Mobile) */
@@ -229,8 +240,21 @@
         height: auto;
     }
 
+    /* Center within remaining viewport space (after 72px sidebar) */
     .app-main {
         margin-left: 72px;
+        margin-right: 0;
         padding: 72px var(--space-xl) var(--space-xl);
+        max-width: none;
+        width: calc(100vw - 72px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Constrain page sections to max width but center them */
+    .app-main>.page-section {
+        width: 100%;
+        max-width: 1000px;
     }
 }

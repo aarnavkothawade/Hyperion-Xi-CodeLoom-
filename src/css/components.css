@@ -31,6 +31,10 @@
     box-shadow: var(--shadow-sm);
 }
 
+[data-theme="dark"] .btn-primary {
+    color: #1A1D23;
+}
+
 .btn-primary:hover {
     background: var(--accent-primary-hover);
     box-shadow: 0 0 16px var(--btn-hover-glow);
@@ -173,6 +177,18 @@
 
 .input-field::placeholder {
     color: var(--text-tertiary);
+}
+
+/* Hide number input spinners/rollers */
+input[type="number"].input-field::-webkit-outer-spin-button,
+input[type="number"].input-field::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"].input-field {
+    -moz-appearance: textfield;
+    appearance: textfield;
 }
 
 select.input-field {

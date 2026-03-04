@@ -181,3 +181,42 @@
     flex-wrap: wrap;
     gap: var(--space-sm);
 }
+
+/* Recipients List */
+.wa-recipients {
+    margin-bottom: var(--space-lg);
+}
+
+.recipient-list {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+}
+
+.recipient-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px var(--space-md);
+    border-bottom: 1px solid var(--border-color);
+    font-size: var(--font-size-sm);
+}
+
+.recipient-item:last-child {
+    border-bottom: none;
+}
+
+.recipient-item.no-phone {
+    opacity: 0.5;
+}
+
+.recipient-name {
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+}
+
+.recipient-phone {
+    color: var(--text-secondary);
+    font-size: var(--font-size-xs);
+}
